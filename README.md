@@ -2,7 +2,7 @@
 
 **Do women in Indian films ever talk to each other about anything except a man?**
 
-This project looks at about 5,900 Hindi, Tamil and Telugu films released from 1970 to 2023 to see how the representation of women on screen has changed, and what might be behind it.
+This project looks at more than 5,600 Hindi, Tamil and Telugu films released from 1970 to 2023 to see how the representation of women on screen has changed, and what might be behind it.
 
 **The short answer:** Indian films have become much better at giving women a voice, but the progress has not been steady, and most films still don't pass.
 
@@ -67,6 +67,7 @@ Tamil, Telugu and Hindi films all average between 31% and 34%. When a film was m
 
 - **The scoring step is not included yet.** The scraping notebook tries to look scores up on [bechdeltest.com](https://bechdeltest.com), but those lookups returned "not found". The scores used in the analysis were added to the dataset separately.
 - **938 films have no score and are counted as "not passing".** This pulls pass rates down.
+- **Film counts differ between charts.** The saved notebook outputs come from more than one version of the dataset, the smallest with just over 5,600 films. A clean re-run on the final version is the next step.
 - **Some years have few films**, so single-year spikes, such as 1981, should be read with care.
 - The test measures whether women get a conversation, not the quality of their roles.
 
