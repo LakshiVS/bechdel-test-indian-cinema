@@ -58,14 +58,14 @@ Tamil, Telugu and Hindi films all average between 31% and 34%. When a film was m
 
 ## How it was done
 
-1. **Collect** ([Bechdel_Web_scraping.ipynb](Bechdel_Web_scraping.ipynb)). Pull Hindi (7,955), Tamil (4,727) and Telugu (2,908) film records from the TMDB API, with title, year, genres and audience rating.
+1. **Collect** ([Bechdel_Web_scraping.ipynb](Bechdel_Web_scraping.ipynb)). Pull Hindi (7,955), Tamil (4,727) and Telugu (2,908) film records from the TMDB API, with title, year, genres and audience rating, and gather film transcripts through a web scraping pipeline.
 2. **Clean** ([Bechdel_Preprocessing.ipynb](Bechdel_Preprocessing.ipynb)). Merge the three languages, remove duplicates and incomplete rows, and keep films released from 1970 onward.
-3. **Score.** Label each film 1 (pass) or 0 (does not pass). The code for this step is not in the repository yet; see the limitations below.
+3. **Score.** Run the cleaned transcripts through a custom NLP model that checks the three Bechdel questions and labels each film 1 (pass) or 0 (does not pass).
 4. **Analyze** ([Bechdel_Test_final.ipynb](Bechdel_Test_final.ipynb)). Compare pass rates by year, decade and language, against audience ratings, and alongside major social events.
 
 ## Limitations
 
-- **The scoring step is not included yet.** The scraping notebook tries to look scores up on [bechdeltest.com](https://bechdeltest.com), but those lookups returned "not found". The scores used in the analysis were added to the dataset separately.
+- **The transcript and NLP code is not in this repository yet.** The notebooks here cover the film records, cleaning and analysis. The scraping notebook also contains an earlier attempt to look scores up on [bechdeltest.com](https://bechdeltest.com), which returned "not found".
 - **938 films have no score and are counted as "not passing".** This pulls pass rates down.
 - **Film counts differ between charts.** The saved notebook outputs come from more than one version of the dataset, the smallest with just over 5,600 films. A clean re-run on the final version is the next step.
 - **Some years have few films**, so single-year spikes, such as 1981, should be read with care.
@@ -83,4 +83,4 @@ The dataset is not stored here, and the final notebook needs the scored version,
 
 ## Tech stack
 
-Python · Pandas · NumPy · Matplotlib · Seaborn · TMDB API
+Python · NLP · Web scraping · Pandas · NumPy · Matplotlib · Seaborn · TMDB API
